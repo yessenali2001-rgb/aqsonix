@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>AqSonix Robotics — портфолио команды (A5)</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  @page { size: 148mm 210mm; margin: 0; }
+  :root {
+    --red: #d7141f; --red-dark: #a50e17; --pink: #fff3f3; --line: #f0d4d6;
+    --text: #1a1a1a; --muted: #555a63; --white: #fff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #888; }
+  body { font-family: "Manrope", system-ui, sans-serif; color: var(--text); font-size: 9pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @media screen { .page { margin: 8mm auto; box-shadow: 0 4px 18px rgba(0,0,0,.35); } }
+
+  .page {
+    width: 148mm; height: 210mm; position: relative; overflow: hidden; background: var(--white);
+    padding: 17mm 11mm 13mm; page-break-after: always; break-after: page;
+    display: flex; flex-direction: column;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+
+  /* running header / footer */
+  .top {
+    position: absolute; top: 0; left: 0; right: 0; height: 10mm; background: var(--red); color: var(--white);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 11mm;
+    font-weight: 800; font-size: 7pt; letter-spacing: .12em; text-transform: uppercase;
+    border-bottom: 1.2mm solid var(--white); box-shadow: 0 .5mm 0 var(--red);
+  }
+  .top img { width: 6mm; height: 6mm; border-radius: 50%; border: .4mm solid var(--white); vertical-align: middle; margin-right: 2mm; }
+  .foot {
+    position: absolute; bottom: 5mm; left: 11mm; right: 11mm; display: flex; justify-content: space-between;
+    font-size: 6.5pt; color: var(--muted); border-top: .3mm solid var(--line); padding-top: 1.5mm;
+  }
+  .foot b { color: var(--red); }
+
+  h2 {
+    font-size: 17pt; font-weight: 800; text-transform: uppercase; letter-spacing: .01em; margin: 0 0 1mm; line-height: 1.1;
+  }
+  h2::after {
+    content: ""; display: block; width: 16mm; height: 1.3mm; margin-top: 2mm;
+    background: linear-gradient(90deg, var(--red) 0 70%, var(--red-dark) 70% 100%);
+    clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+  }
+  h3 { font-size: 10.5pt; margin: 4mm 0 2mm; font-weight: 800; color: var(--red); }
+  h4 { font-size: 9pt; margin: 0 0 1mm; font-weight: 800; }
+  p { margin: 0 0 2mm; }
+  .lead { font-size: 9.5pt; color: var(--muted); margin-top: 3mm; }
+  .muted { color: var(--muted); }
+  .small { font-size: 7.5pt; }
+  .todo { background: #fff6d6; outline: .3mm dashed #e0b400; border-radius: 1mm; padding: 0 .8mm; }
+
+  img.ph { display: block; width: 100%; object-fit: cover; border-radius: 2.5mm; border: .7mm solid var(--red); }
+  figure { margin: 0; }
+  figcaption { font-size: 7pt; font-weight: 700; margin-top: 1mm; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5mm; }
+  .card {
+    border: .3mm solid var(--line); border-top: 1.2mm solid var(--red); border-radius: 2.5mm; padding: 2.5mm 3mm; background: var(--white);
+  }
+  .card .ic { font-size: 12pt; line-height: 1; margin-bottom: 1mm; }
+  .card p:last-child { margin-bottom: 0; }
+
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm; margin: 4mm 0; }
+  .stat { background: var(--red); color: var(--white); border-radius: 2.5mm; padding: 2.5mm 3mm; border-bottom: 1.2mm solid var(--red-dark); }
+  .stat b { display: block; font-size: 16pt; font-weight: 800; line-height: 1.1; }
+  .stat span { font-size: 7.5pt; }
+
+  ul.chev { list-style: none; padding: 0; margin: 0; }
+  ul.chev li { position: relative; padding-left: 4.5mm; margin-bottom: 1.6mm; }
+  ul.chev li::before {
+    content: ""; position: absolute; left: 0; top: 1.3mm; width: 2.6mm; height: 2.6mm; background: var(--red);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+
+  /* ---------- cover ---------- */
+  .cover { background: var(--red); color: var(--white); padding: 14mm 11mm; justify-content: flex-start; }
+  .cover::before, .cover::after {
+    content: ""; position: absolute; left: -20%; right: -20%; bottom: 0; pointer-events: none;
+    clip-path: polygon(0 0, 50% 100%, 100% 0, 100% 100%, 0 100%);
+  }
+  .cover::before { height: 46mm; background: rgba(255,255,255,.35); }
+  .cover::after { height: 42mm; background: var(--white); }
+  .cover .kicker {
+    display: inline-block; background: var(--white); color: var(--red); font-weight: 800; font-size: 7pt;
+    letter-spacing: .12em; text-transform: uppercase; padding: 1.2mm 2.5mm; align-self: flex-start;
+  }
+  .cover .logo { width: 40mm; height: 40mm; border-radius: 50%; background: var(--white); border: 1.5mm solid var(--white); box-shadow: 0 3mm 8mm rgba(0,0,0,.25); margin: 12mm auto 6mm; display: block; }
+  .cover h1 { font-family: "Playfair Display", Georgia, serif; font-weight: 800; font-size: 38pt; text-align: center; margin: 0; line-height: 1; letter-spacing: .02em; }
+  .cover .sub { font-family: "Playfair Display", Georgia, serif; text-align: center; letter-spacing: .5em; font-size: 12pt; margin: 2mm 0 0 .5em; }
+  .cover .title { text-align: center; margin-top: 9mm; font-size: 15pt; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+  .cover .meta { text-align: center; font-size: 9pt; font-weight: 600; margin-top: 2mm; opacity: .95; }
+  .cover .flag { position: absolute; left: 50%; bottom: 9mm; transform: translateX(-50%); width: 62mm; border-radius: 2mm; border: .8mm solid var(--red); z-index: 1; }
+
+  /* ---------- members ---------- */
+  .members { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5mm; margin-top: 4mm; }
+  .member { display: flex; align-items: center; gap: 3mm; border: .3mm solid var(--line); border-left: 1.2mm solid var(--red); border-radius: 2.5mm; padding: 2mm; }
+  .member img { width: 19mm; height: 19mm; border-radius: 50%; object-fit: cover; object-position: top; border: .7mm solid var(--red); flex-shrink: 0; }
+  .member b { display: block; font-size: 8.5pt; line-height: 1.2; }
+  .member span { color: var(--red); font-weight: 800; font-size: 6.5pt; text-transform: uppercase; letter-spacing: .05em; }
+  .member.mentor { background: var(--red); color: var(--white); border-color: var(--red); }
+  .member.mentor span { color: var(--white); }
+  .member.mentor img { border-color: var(--white); }
+
+  /* ---------- journey ---------- */
+  .journey { list-style: none; padding: 0; margin: 4mm 0 0; position: relative; }
+  .journey::before { content: ""; position: absolute; left: 5.5mm; top: 3mm; bottom: 3mm; width: .9mm; background: linear-gradient(var(--red), var(--red-dark)); }
+  .journey li { display: grid; grid-template-columns: 11mm 1fr; column-gap: 3mm; margin-bottom: 2.6mm; position: relative; }
+  .journey .badge { width: 11mm; height: 11mm; border-radius: 50%; background: var(--white); border: .8mm solid var(--red); display: grid; place-items: center; font-size: 11pt; grid-row: span 3; }
+  .journey .lvl { justify-self: start; background: var(--red); color: var(--white); font-size: 6pt; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; padding: .3mm 1.5mm; border-radius: .8mm; }
+  .journey .intl .lvl { background: var(--red-dark); }
+  .journey .intl .badge { border-color: var(--red-dark); }
+  .journey b { font-size: 9pt; }
+  .journey small { color: var(--muted); font-size: 7.5pt; }
+  .journey .note { color: var(--red); font-weight: 700; }
+
+  .results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2mm; margin: 3mm 0; }
+  .result { background: var(--red); color: var(--white); border-radius: 2.5mm; padding: 2.5mm; border-bottom: 1.2mm solid var(--red-dark); }
+  .result b { display: block; font-size: 12pt; font-weight: 800; line-height: 1.1; margin-bottom: 1mm; }
+  .result span { display: block; font-size: 7pt; }
+  .result small { display: block; font-size: 6.5pt; opacity: .85; margin-top: 1mm; font-weight: 700; }
+  .result.jury { background: var(--red-dark); }
+
+  .values { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm; margin-top: 3mm; }
+  .values .card { padding: 2.2mm 2.6mm; }
+  .values h4 { font-size: 8.5pt; }
+  .values p { font-size: 7.6pt; margin-bottom: 1mm; }
+  .values .ex { font-size: 7.1pt; color: var(--muted); border-left: .7mm solid var(--red); padding-left: 1.8mm; }
+
+  .tags span { display: inline-block; background: var(--red); color: var(--white); font-size: 6pt; font-weight: 800; text-transform: uppercase; padding: .5mm 1.6mm; border-radius: .8mm; margin-right: 1mm; }
+
+  pre.code {
+    background: var(--pink); border: .3mm solid var(--line); border-left: 1.4mm solid var(--red); border-radius: 2.5mm;
+    padding: 2.5mm 3mm; margin: 0; font-family: "JetBrains Mono", monospace; font-size: 6.4pt; line-height: 1.45; white-space: pre; overflow: hidden;
+  }
+  code { font-family: "JetBrains Mono", monospace; font-size: .92em; }
+
+  .steps { display: grid; gap: 2mm; margin-top: 3mm; }
+  .step { display: grid; grid-template-columns: 8mm 1fr; gap: 2.5mm; align-items: start; border: .3mm solid var(--line); border-radius: 2.5mm; padding: 2mm 2.5mm; }
+  .step .n { width: 8mm; height: 8mm; background: var(--red); color: var(--white); font-weight: 800; display: grid; place-items: center; font-size: 9pt; clip-path: polygon(0 0, 100% 0, 100% 75%, 50% 100%, 0 75%); }
+  .step p { margin: 0; font-size: 8pt; }
+
+  .back { background: var(--red); color: var(--white); justify-content: center; align-items: center; text-align: center; padding: 14mm; }
+  .back .logo { width: 30mm; height: 30mm; border-radius: 50%; border: 1.2mm solid var(--white); background: var(--white); }
+  .back h2::after { margin-left: auto; margin-right: auto; background: var(--white); }
+  .back .goals { display: grid; gap: 2.5mm; margin: 5mm 0 7mm; text-align: left; width: 100%; }
+  .back .goal { background: var(--white); color: var(--text); border-radius: 2.5mm; padding: 2.5mm 3mm; border-left: 1.4mm solid var(--red-dark); }
+  .back .goal b { color: var(--red); }
+  .back .contact { font-size: 9pt; font-weight: 700; }
+  .back .contact big { display: block; font-size: 14pt; font-weight: 800; margin-top: 1mm; }
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<section class="page cover">
+  <span class="kicker">FIRST LEGO League Challenge · UNEARTHED</span>
+  <img class="logo" src="../images/logo.jpg" alt="AqSonix logo">
+  <h1>AQSONIX</h1>
+  <p class="sub">ROBOTICS</p>
+  <p class="title">Портфолио команды</p>
+  <p class="meta">Сезон 2025/26 · команда #310508<br>Aqtobe BIL · Актобе, Казахстан</p>
+  <img class="flag" src="../images/flag.jpg" alt="Флаг команды AqSonix Robotics">
+</section>
+
+<!-- 2. ABOUT -->
+<section class="page">
+  <div class="top"><span><img src="../images/logo.jpg" alt="">AqSonix Robotics</span><span>О команде</span></div>
+  <h2>О команде</h2>
+  <p class="lead">Наша команда появилась из интереса учеников к технике и программированию. Сначала собрались всего несколько ребят и начали строить простых роботов. Со временем к нам присоединялись новые участники, мы учились друг у друга, а благодаря поддержке наставника и общей работе команда выросла и начала выступать на соревнованиях.</p>
+  <p class="lead" style="margin-top:0">Сегодня AqSonix — это место, где объединяются дружба, знания и новые идеи. Вместе с ещё тремя командами Aqtobe BIL мы — <b>четыре команды, одна большая семья</b>.</p>
+  <div class="stats">
+    <div class="stat"><b>7</b><span>участников и наставник</span></div>
+    <div class="stat"><b>50%+</b><span>команд Актобе получают нашу менторскую помощь</span></div>
+    <div class="stat"><b>15+</b><span>публикаций о нас в СМИ Казахстана</span></div>
+    <div class="stat"><b>🇯🇵 🇹🇷</b><span>онлайн-встречи с командами из других стран</span></div>
+  </div>
+  <figure>
+    <img class="ph" src="../images/core-values-finalist.jpg" alt="" style="height:62mm">
+    <figcaption>Aqtobe FIRST Regional 2025 — финалисты Core Values Award</figcaption>
+  </figure>
+  <div class="foot"><span>AqSonix Robotics · FLL Challenge 2025/26</span><b>2</b></div>
+</section>
+
+<!-- 3. MEMBERS -->
+<section class="page">
+  <div class="top"><span><img src="../images/logo.jpg" alt="">AqSonix Robotics</span><span>Участники</span></div>
+  <h2>Наша команда</h2>
+  <p class="lead">У каждого своя роль, но решения мы принимаем вместе.</p>
+  <div class="members">
+    <div class="member"><img src="../images/member-omirzhan.jpg" alt=""><div><b>Омиржан Базарбай</b><span>Капитан</span></div></div>
+    <div class="member"><img src="../images/member-tolegen.jpg" alt=""><div><b>Толеген Хажиолиев</b><span>Менеджер, спикер</span></div></div>
+    <div class="member"><img src="../images/member-abubakr.jpg" alt=""><div><b>Абубакр Габит</b><span>Менеджер</span></div></div>
+    <div class="member"><img src="../images/member-alikhan.jpg" alt=""><div><b>Алихан Турдыбек</b><span>Конструктор</span></div></div>
+    <div class="member"><img src="../images/member-sultan.jpg" alt=""><div><b>Султан Ахмет</b><span>Программист</span></div></div>
+    <div class="member"><img src="../images/member-bekarys.jpg" alt=""><div><b>Бекарыс Елеусиз</b><span>Дизайнер</span></div></div>
+    <div class="member"><img src="../images/member-eskendir.jpg" alt=""><div><b>Ескендир Танкиев</b><span>Дизайнер</span></div></div>
+    <div class="member mentor"><img src="../images/member-yessenali.jpg" alt=""><div><b>Есенали Бисенгалиев</b><span>Наставник</span></div></div>
+  </div>
+  <h3>👕 Наша форма</h3>
+  <div class="grid3">
+    <figure><img class="ph" src="../images/uniform-jackets.jpg" alt="" style="height:24mm"><figcaption>Красно-белые куртки AqSonix</figcaption></figure>
+    <figure><img class="ph" src="../images/uniform-among-us.jpg" alt="" style="height:24mm"><figcaption>Костюмы Among Us</figcaption></figure>
+    <figure><img class="ph" src="../images/uniform-fibonacci.jpg" alt="" style="height:24mm"><figcaption>Футболки сборной Казахстана</figcaption></figure>
+  </div>
+  <div class="foot"><span>AqSonix Robotics · FLL Challenge 2025/26</span><b>3</b></div>
+</section>
+
+<!-- 4. SEASON JOURNEY -->
+<section class="page">
+  <div class="top"><span><img src="../images/logo.jpg" alt="">AqSonix Robotics</span><span>Достижения</span></div>
+  <h2>Наш путь в сезоне 2025/26</h2>
+  <p class="lead">От регионального этапа до международной сцены.</p>
+  <ol class="journey">
+    <li><span class="badge">🤝</span><span class="lvl">Регион</span><b>Core Values Award — финалист</b><small>FIRST Aqtobe Regional</small></li>
+    <li><span class="badge">⚙️</span><span class="lvl">Регион</span><b>Engineering Excellence Award</b><small>Batys FIRST, Мангистау</small></li>
+    <li><span class="badge">🥉</span><span class="lvl">Республика</span><b>3-е место и Judge Award</b><small>Fibonacci, Астана · <span class="note">выход в Турцию</span></small></li>
+    <li><span class="badge">🛠️</span><span class="lvl">Центральная Азия</span><b>Technical Excellence Award</b><small>Central Asia FIRST Championship (CAFC), Астана</small></li>
+    <li class="intl"><span class="badge">🏆</span><span class="lvl">Международный</span><b>II и III места, приз жюри</b><small>Fibonacci EurAsia Championship, Анталья</small></li>
+    <li class="intl"><span class="badge">🥉</span><span class="lvl">Международный</span><b>3-е место</b><small>INFOMATRIX</small></li>
+  </ol>
+  <h3>Ещё о нас</h3>
+  <ul class="chev">
+    <li><b>Рекорд Казахстана:</b> одна цель — четыре команды.</li>
+    <li><b>15+ газет</b> писали о нас: наши достижения регулярно освещаются в СМИ Казахстана.</li>
+  </ul>
+  <div class="foot"><span>AqSonix Robotics · FLL Challenge 2025/26</span><b>4</b></div>
+</section>
+
+<!-- 5. FIBONACCI + FLL EVENTS -->
+<section class="page">
+  <div class="top"><span><img src="../images/logo.jpg" alt="">AqSonix Robotics</span><span>Достижения</span></div>
+  <h2>Fibonacci EurAsia 2026</h2>
+  <p class="lead">22–26 апреля 2026 года наши команды представляли Казахстан на чемпионате Евразии международной олимпиады роботов Fibonacci в Анталье (Турция).</p>
+  <div class="results">
+    <div class="result"><b>II место</b><span>LEGO Line Following · старшая школа</span><small>AqSonix 1</small></div>
+    <div class="result"><b>III место</b><span>LEGO Line Following · средняя школа</span><small>AqSonix 2</small></div>
+    <div class="result jury"><b>Приз жюри</b><span>Maze Solving · средняя школа</span><small>AqSonix 5</small></div>
+  </div>
+  <div class="grid2">
+    <figure><img class="ph" src="../images/fibonacci-2026-trophies.jpg" alt="" style="height:44mm;object-position:center 60%"><figcaption>С кубками чемпионата</figcaption></figure>
+    <figure><img class="ph" src="../images/fibonacci-2026-third-place.jpg" alt="" style="height:44mm"><figcaption>III место — LEGO Line Following</figcaption></figure>
+  </div>
+  <h3>🏅 FIRST LEGO League 2026</h3>
+  <div class="grid2">
+    <figure><img class="ph" src="../images/batys-2026-engineering-award.jpg" alt="" style="height:30mm"><figcaption>Engineering Excellence Award — Batys 2026</figcaption></figure>
+    <figure><img class="ph" src="../images/central-asia-2026-techfest.jpg" alt="" style="height:30mm"><figcaption>Central Asia FIRST Championship, Alem Techfest</figcaption></figure>
+  </div>
+  <div class="foot"><span>AqSonix Robotics · FLL Challenge 2025/26</span><b>5</b></div>
+</section>
+
+<!-- 6. CORE VALUES -->
+<section class="page">
+  <div class="top"><span><img src="../images/logo.jpg" alt="">AqSonix Robotics</span><span>Core Values</span></div>
+  <h2>Core Values</h2>
+  <p class="lead">Ценности FIRST — это то, как мы работаем. Победа важна, но не менее важно учиться новому, помогать другим и делиться опытом. На FIRST Aqtobe Regional мы стали <b>финалистом Core Values Award</b>.</p>
+  <div class="values">
+    <div class="card"><div class="ic">🔍</div><h4>Discovery — Открытия</h4><p>Исследуем новое и учимся у экспертов и друг у друга.</p><p class="ex">Провели онлайн-встречу с археологом и ходили в музеи во время сборов.</p></div>
+    <div class="card"><div class="ic">💡</div><h4>Innovation — Инновации</h4><p>Используем творчество и упорство, чтобы решать задачи.</p><p class="ex">Изучаем новые технологии и улучшаем код робота от версии к версии.</p></div>
+    <div class="card"><div class="ic">🌍</div><h4>Impact — Влияние</h4><p>Применяем знания, чтобы сделать мир лучше.</p><p class="ex">Мы наставники для более чем половины команд Актобе и мечтаем создать академию робототехники.</p></div>
+    <div class="card"><div class="ic">🤝</div><h4>Inclusion — Инклюзивность</h4><p>Уважаем друг друга и ценим различия.</p><p class="ex">Общаемся с командами из разных стран и вовлекаем всё больше учеников в STEM.</p></div>
+    <div class="card"><div class="ic">👥</div><h4>Teamwork — Командная работа</h4><p>Вместе мы сильнее.</p><p class="ex">Перед областным этапом провели 7-дневные сборы, в которых участвовали больше 10 человек.</p></div>
+    <div class="card"><div class="ic">🎉</div><h4>Fun — Радость</h4><p>Получаем удовольствие от всего, что делаем.</p><p class="ex">Вместе готовим, празднуем и выходим на сцену в костюмах Among Us.</p></div>
+  </div>
+  <div class="foot"><span>AqSonix Robotics · FLL Challenge 2025/26</span><b>6</b></div>
+</section>
+
+<!-- 7. INTERNATIONAL MEETINGS -->
+<section class="page">
+  <div class="top"><span><img src="../images/logo.jpg" alt="">AqSonix Robotics</span><span>Core Values</span></div>
+  <h2>Встречи с международными командами</h2>
+  <p class="lead">Чтобы обмениваться опытом, наши ученики провели онлайн-встречи с командами FIRST LEGO League из других стран, в том числе из <b>Японии</b> и <b>Турции</b>. Мы рассказывали о своём роботе и проекте, задавали вопросы, делились идеями и находили друзей по всему миру.</p>
+  <div class="grid2" style="align-items:start">
+    <img class="ph" src="../images/international-meetings.jpg" alt="" style="height:52mm">
+    <div>
+      <ul class="chev">
+        <li><b>Обмен знаниями.</b> Делимся знаниями и общаемся с другими командами FLL, чтобы учиться новому.</li>
+        <li><b>Бесценный опыт.</b> Живое общение с соперниками даёт знания, которых не получишь иначе.</li>
+        <li><b>Вживую в Анталье.</b> В апреле 2026 года мы встретились с командами из разных стран на чемпионате Fibonacci.</li>
+      </ul>
+      <p class="tags" style="margin-top:2mm"><span>Discovery</span><span>Inclusion</span><span>Teamwork</span></p>
+    </div>
+  </div>
+  <h3>Учимся и растём вместе</h3>
+  <div class="grid2">
+    <figure><img class="ph" src="../images/archaeologist-meeting.jpg" alt="" style="height:30mm"><figcaption>Онлайн-встреча с археологом</figcaption></figure>
+    <figure><img class="ph" src="../images/regional-camp.jpg" alt="" style="height:30mm"><figcaption>7 дней сборов перед областным этапом</figcaption></figure>
+  </div>
+  <div class="foot"><span>AqSonix Robotics · FLL Challenge 2025/26</span><b>7</b></div>
+</section>
+
+<!-- 8. ROBOT DESIGN -->
+<section class="page">
+  <div class="top"><span><img src="../images/logo.jpg" alt="">AqSonix Robotics</span><span>Дизайн робота</span></div>
+  <h2>Дизайн робота</h2>
+  <p class="lead">Робот собран на <b>LEGO SPIKE Prime</b>. Конструкция компактная и прочная, чтобы робот точно проходил маршрут по полю сезона <b>UNEARTHED</b>.</p>
+  <div class="grid2" style="align-items:start">
+    <img class="ph" src="../images/robot.jpg" alt="" style="height:62mm;object-fit:contain;background:#fff">
+    <div>
+      <h3 style="margin-top:0">Конструкция</h3>
+      <ul class="chev">
+        <li><b>Хаб:</b> LEGO SPIKE Prime со встроенным гироскопом.</li>
+        <li><b>Привод:</b> два мотора в паре (порты A и B), колёса с длиной окружности 17,5 см.</li>
+        <li><b>Насадки:</b> <span class="todo">какие и для каких миссий</span></li>
+        <li><b>Датчики:</b> гироскоп для точных поворотов<span class="todo">, другие…</span></li>
+      </ul>
+    </div>
+  </div>
+  <h3>Маршрут робота</h3>
+  <p class="small muted">Миссии разбиты на несколько заездов: каждый цвет — отдельный заезд, цифры — порядок точек маршрута.</p>
+  <img class="ph" src="../images/robot-path.jpg" alt="" style="height:58mm;object-fit:contain;background:#fff">
+  <div class="foot"><span>AqSonix Robotics · FLL Challenge 2025/26</span><b>8</b></div>
+</section>
+
+<!-- 9. ROBOT CODE -->
+<section class="page">
+  <div class="top"><span><img src="../images/logo.jpg" alt="">AqSonix Robotics</span><span>Код робота</span></div>
+  <h2>Код робота</h2>
+  <p class="lead">Программируем на <b>Python</b> в LEGO SPIKE App. Главное в нашем коде — точные повороты по гироскопу.</p>
+  <div class="grid3" style="margin-top:2mm">
+    <div class="card"><div class="ic">🧩</div><h4>Модульность</h4><p class="small">Повороты и расчёт расстояния вынесены в функции <code>turn</code>, <code>turn50</code>, <code>turn100</code>, <code>deg</code>.</p></div>
+    <div class="card"><div class="ic">🧭</div><h4>Точность</h4><p class="small">Перед поворотом сбрасываем угол гироскопа и ждём, пока датчик стабилизируется.</p></div>
+    <div class="card"><div class="ic">⏱️</div><h4>Скорость</h4><p class="small">Быстрый <code>turn100</code> (скорость 400) и точный <code>turn50</code> (скорость 70).</p></div>
+  </div>
+  <h3>Фрагмент программы</h3>
+<pre class="code">from hub import motion_sensor, port
+import motor_pair, runloop, sys, motor
+
+motor_pair.pair(motor_pair.PAIR_1, port.A, port.B)
+
+def deg(distance):
+    # сантиметры → градусы поворота колеса (окружность 17,5 см)
+    return int((distance / 17.5) * 360)
+
+async def turn(rotation):
+    motion_sensor.reset_yaw(0)
+    await runloop.until(motion_sensor.stable)
+    if rotation &gt; 0:
+        while motion_sensor.tilt_angles()[0] &lt; rotation * 10:
+            motor_pair.move_tank(motor_pair.PAIR_1, -200, 200)
+        motor_pair.stop(motor_pair.PAIR_1)
+    if rotation &lt; 0:
+        while motion_sensor.tilt_angles()[0] &gt; rotation * 10:
+            motor_pair.move_tank(motor_pair.PAIR_1, 200, -200)
+        motor_pair.stop(motor_pair.PAIR_1)
+
+async def turn50(rotation):
+    motion_sensor.reset_yaw(0)
+    if rotation &gt; 0:
+        while motion_sensor.tilt_angles()[0] &lt; rotation * 10:
+            motor_pair.move_tank(motor_pair.PAIR_1, -70, 70)
+        motor_pair.stop(motor_pair.PAIR_1)
+    if rotation &lt; 0:
+        while motion_sensor.tilt_angles()[0] &gt; rotation * 10:
+            motor_pair.move_tank(motor_pair.PAIR_1, 70, -70)
+        motor_pair.stop(motor_pair.PAIR_1)</pre>
+  <div class="foot"><span>AqSonix Robotics · FLL Challenge 2025/26</span><b>9</b></div>
+</section>
+
+<!-- 10. INNOVATION PROJECT -->
+<section class="page">
+  <div class="top"><span><img src="../images/logo.jpg" alt="">AqSonix Robotics</span><span>Инновационный проект</span></div>
+  <h2>Инновационный проект</h2>
+  <p class="lead">Тема сезона — <b>UNEARTHED</b>: археология и то, как люди находят и изучают прошлое. <span class="todo">Название проекта</span></p>
+  <div class="grid2" style="align-items:start">
+    <img class="ph" src="../images/project-stand.jpg" alt="" style="height:70mm;object-position:center 85%">
+    <div class="steps" style="margin-top:0">
+      <div class="step"><span class="n">1</span><div><h4>Проблема</h4><p class="todo">Какую проблему нашли</p></div></div>
+      <div class="step"><span class="n">2</span><div><h4>Исследование</h4><p>Онлайн-встреча с археологом, музеи во время сборов.</p></div></div>
+      <div class="step"><span class="n">3</span><div><h4>Решение</h4><p class="todo">Что придумали</p></div></div>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step"><span class="n">4</span><div><h4>Прототип и тесты</h4><p class="todo">Как проверяли идею и что улучшили</p></div></div>
+    <div class="step"><span class="n">5</span><div><h4>Мы поделились</h4><p>Представили проект на стенде AqSonix на региональном этапе — в костюмах фараона, хана, императора и картонного робота, рассказываем о нём в Instagram и на встречах с командами из других стран.</p></div></div>
+  </div>
+  <div class="foot"><span>AqSonix Robotics · FLL Challenge 2025/26</span><b>10</b></div>
+</section>
+
+<!-- 11. TEAM LIFE -->
+<section class="page">
+  <div class="top"><span><img src="../images/logo.jpg" alt="">AqSonix Robotics</span><span>Жизнь команды</span></div>
+  <h2>Жизнь команды</h2>
+  <p class="lead">Мы не только тренируемся и соревнуемся — мы одна большая семья.</p>
+  <figure style="margin-top:2mm"><img class="ph" src="../images/aqtobe-regional-2025.jpg" alt="" style="height:52mm"><figcaption>Команды Aqtobe BIL на Aqtobe FIRST Regional 2025</figcaption></figure>
+  <div class="grid2" style="margin-top:3mm">
+    <figure><img class="ph" src="../images/unearthed-costumes.jpg" alt="" style="height:36mm"><figcaption>Костюмы в стиле сезона UNEARTHED</figcaption></figure>
+    <figure><img class="ph" src="../images/aktobe-scarf.jpg" alt="" style="height:36mm"><figcaption>С шарфом ФК «Актобе»</figcaption></figure>
+    <figure><img class="ph" src="../images/team-dinner.jpg" alt="" style="height:36mm"><figcaption>Отмечаем вместе</figcaption></figure>
+    <figure><img class="ph" src="../images/techfest-costumes.jpg" alt="" style="height:36mm"><figcaption>Among Us на Central Asia FIRST Championship</figcaption></figure>
+  </div>
+  <div class="foot"><span>AqSonix Robotics · FLL Challenge 2025/26</span><b>11</b></div>
+</section>
+
+<!-- 12. BACK COVER -->
+<section class="page back">
+  <img class="logo" src="../images/logo.jpg" alt="">
+  <h2 style="margin-top:4mm">Наши цели</h2>
+  <div class="goals">
+    <div class="goal"><b>🧭 Верность ценностям.</b> Чтобы получать удовольствие от работы и достигать успеха, мы остаёмся верны Core Values.</div>
+    <div class="goal"><b>📈 Накопление опыта.</b> Победа — главная цель, но новые знания и опыт не менее важны.</div>
+    <div class="goal"><b>✨ Вдохновение.</b> Вдохновить учеников средних и старших классов изучать робототехнику и осваивать STEM-навыки.</div>
+  </div>
+  <p class="contact">AqSonix Robotics · Aqtobe BIL · Актобе, Казахстан
+    <big>Instagram: @aqsonix_fll</big>
+    yessenali2001-rgb.github.io/aqsonix</p>
+  <p class="small" style="opacity:.8;margin-top:6mm">FIRST® и FIRST® LEGO® League — товарные знаки FIRST и LEGO Group.</p>
+</section>
+
+</body>
+</html>
