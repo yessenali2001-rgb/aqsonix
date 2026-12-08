@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>AqSonix — подписи к 3D-сборке</title>
+<link rel="stylesheet" href="../portfolio/fonts/fonts.css">
+<style>
+  /* Overlay for the 3D build frames (1080×1920). Background frame is swapped per frame;
+     labels are CSS animations driven by seek(t). Text stays in the Reels safe zone. */
+  :root { --red: #d7141f; --red-dark: #a50e17; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { font-family: "Manrope", sans-serif; color: #fff; }
+  #bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  .lab { position: absolute; left: 60px; right: 200px; top: 170px; opacity: 0;
+    animation: lab var(--d) linear var(--at) both; }
+  @keyframes lab { 0% { opacity: 0; transform: translateX(-60px) } 10% { opacity: 1; transform: none }
+                   88% { opacity: 1; transform: none } 100% { opacity: 0 } }
+  .n { display: inline-grid; place-items: center; width: 120px; height: 120px; background: #fff; color: var(--red);
+    font-size: 72px; font-weight: 800; clip-path: polygon(0 0, 100% 0, 100% 75%, 50% 100%, 0 75%); vertical-align: top; }
+  .t { display: inline-block; margin-left: 26px; vertical-align: top; }
+  .t b { display: block; font-size: 84px; font-weight: 800; line-height: 1; text-transform: uppercase; text-shadow: 0 4px 18px rgba(0,0,0,.25); }
+  .t span { display: block; font-size: 38px; font-weight: 600; margin-top: 12px; opacity: .95; }
+  .title b { font-size: 96px; }
+  .tag { display: inline-block; background: #fff; color: var(--red); font-weight: 800; font-size: 34px; letter-spacing: .1em;
+    text-transform: uppercase; padding: 10px 22px; margin-bottom: 26px; }
+  .final { top: 150px; }
+  .final .big { font-size: 110px; font-weight: 800; line-height: 1; text-transform: uppercase; text-shadow: 0 4px 18px rgba(0,0,0,.25); }
+  .final .sub { font-size: 44px; font-weight: 700; margin-top: 18px; }
+</style>
+</head>
+<body>
+<img id="bg" alt="">
+
+<div class="lab title" style="--at:0s;--d:1.1s"><div class="tag">AqSonix · BIOBUZZ</div><div class="t" style="margin:0"><b>Собираем<br>робота</b></div></div>
+<div class="lab" style="--at:1s;--d:1.5s"><span class="n">1</span><div class="t"><b>Рама</b><span>балки и шаровая опора</span></div></div>
+<div class="lab" style="--at:2.5s;--d:1.5s"><span class="n">2</span><div class="t"><b>Моторы</b><span>два мотора в паре: A и B</span></div></div>
+<div class="lab" style="--at:4s;--d:1.5s"><span class="n">3</span><div class="t"><b>Колёса</b><span>окружность 17,5 см</span></div></div>
+<div class="lab" style="--at:5.5s;--d:1.5s"><span class="n">4</span><div class="t"><b>Хаб</b><span>SPIKE Prime с гироскопом</span></div></div>
+<div class="lab" style="--at:7s;--d:1.5s"><span class="n">5</span><div class="t"><b>Датчики</b><span>датчики цвета для линии</span></div></div>
+<div class="lab" style="--at:8.5s;--d:1.5s"><span class="n">6</span><div class="t"><b>Насадка</b><span>для миссий на поле</span></div></div>
+<div class="lab final" style="--at:10s;--d:3.1s"><div class="tag">Сезон BIOBUZZ</div><div class="big">Готов<br>к старту!</div><div class="sub">12 декабря · Актобе</div></div>
+
+<script>
+  window.seek = (t) => { for (const a of document.getAnimations()) { a.pause(); a.currentTime = t * 1000; } };
+  window.setFrame = (src) => new Promise(res => { const i = document.getElementById('bg'); i.onload = () => res(); i.src = src; });
+  seek(0);
+</script>
+</body>
+</html>
