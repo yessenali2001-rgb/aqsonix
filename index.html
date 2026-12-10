@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Playfair+Display:wght@700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=202612101245">
+  <link rel="stylesheet" href="style.css?v=202612101251">
 </head>
 <body>
   <!--
@@ -48,6 +48,7 @@
           <p class="hero-sub">ROBOTICS</p>
         </div>
       </div>
+      <a class="season-badge" href="#design"><span>Сезон 2026/27</span><b>BIOGLOW</b></a>
       <p class="eyebrow">FIRST LEGO League Challenge · команда #310508 · Aqtobe BIL</p>
       <p class="lead">Команда робототехники из Актобе. Мы строим и программируем роботов на LEGO SPIKE Prime, исследуем настоящие проблемы и делимся опытом с командами из других стран.</p>
       <div class="hero-actions">
@@ -71,10 +72,6 @@
         <figure class="wide">
           <img src="images/aqtobe-regional-2025.jpg" alt="Команды Aqtobe BIL на Aqtobe FIRST Regional 2025">
           <figcaption>Aqtobe FIRST Regional 2025 — финалисты Core Values Award</figcaption>
-        </figure>
-        <figure>
-          <img src="images/unearthed-costumes.jpg" alt="Команда в костюмах фараона, хана, мумии и картонного робота с роботами">
-          <figcaption>Костюмы в стиле сезона UNEARTHED</figcaption>
         </figure>
         <figure>
           <img src="images/team-dinner.jpg" alt="Команда AqSonix ужинает вместе">
@@ -277,7 +274,7 @@
           <div class="icon">🔍</div>
           <h4>Discovery — Открытия</h4>
           <p>Мы исследуем новое и учимся у экспертов и друг у друга.</p>
-          <p class="example"><b>Наш пример:</b> чтобы узнать больше об археологии для проекта, мы провели онлайн-встречу с археологом, а во время сборов ходили в музеи.</p>
+          <p class="example"><b>Наш пример:</b> мы провели онлайн-встречи с командами из Мексики, Испании, Бразилии, Турции, Японии, Италии и Казахстана — обменивались идеями, показывали роботов и проекты.</p>
         </article>
         <article class="card value">
           <div class="icon">💡</div>
@@ -329,10 +326,6 @@
 
       <div class="gallery">
         <figure>
-          <img src="images/archaeologist-meeting.jpg" alt="Онлайн-встреча с археологом">
-          <figcaption>Онлайн-встреча с археологом</figcaption>
-        </figure>
-        <figure>
           <img src="images/regional-camp.jpg" alt="Сборы перед областным этапом">
           <figcaption>7 дней сборов перед областным этапом</figcaption>
         </figure>
@@ -369,7 +362,7 @@
     <!-- ===================== ДИЗАЙН РОБОТА ===================== -->
     <section id="design" class="section">
       <h2>Дизайн робота</h2>
-      <p class="section-lead">Наш робот собран на <b>LEGO SPIKE Prime</b>. Конструкция компактная и прочная, чтобы робот точно проходил маршрут по полю сезона <b>UNEARTHED</b>.</p>
+      <p class="section-lead">Наш робот собран на <b>LEGO SPIKE Prime</b>. Конструкция компактная и прочная, чтобы робот точно проходил маршрут по полю сезона <b>BIOGLOW</b>.</p>
 
       <div class="split">
         <img class="photo" src="images/robot.jpg" alt="Робот команды AqSonix">
@@ -384,9 +377,9 @@
         </div>
       </div>
 
-      <h3>Маршрут робота</h3>
-      <p>Миссии на поле разбиты на несколько заездов: каждый цвет на схеме — отдельный заезд, цифры — порядок точек маршрута.</p>
-      <img class="photo wide" src="images/robot-path.jpg" alt="Схема маршрута робота по полю UNEARTHED">
+      <h3>Поле сезона BIOGLOW (2026/27)</h3>
+      <p>Новое поле этого сезона. Маршруты и миссии по заездам — в презентации Robot Design ниже.</p>
+      <img class="photo wide" src="images/bioglow-mat.jpg" alt="Поле FIRST LEGO League сезона BIOGLOW">
 
       <h3 id="deck">Презентация Robot Design</h3>
       <p>Слайды, с которыми команда защищает дизайн робота перед судьями. Листайте стрелками или пальцем.</p>
@@ -471,25 +464,21 @@ async def turn50(rotation):
     <!-- ===================== ИННОВАЦИОННЫЙ ПРОЕКТ ===================== -->
     <section id="project" class="section">
       <h2>Инновационный проект</h2>
-      <p class="section-lead">Тема сезона — <b>UNEARTHED</b>: археология и то, как люди находят и изучают прошлое. <span class="todo">Название нашего проекта.</span></p>
-      <div class="split project-intro">
-        <img class="photo" src="images/project-stand.jpg" alt="Команда AqSonix в костюмах у стенда инновационного проекта">
-        <div>
-          <p>На региональном этапе мы представили проект на стенде AqSonix — в костюмах в стиле сезона: фараон, хан, император и картонный робот.</p>
-          <p class="todo">Пара слов о том, что показано на стенде.</p>
-        </div>
+      <p class="section-lead">Тема сезона 2026/27 — <b>BIOGLOW</b>. В этом сезоне мы делаем прототип на <b>Arduino</b>. <span class="todo">Название нашего проекта.</span></p>
+      <div class="card project-now">
+        <p class="todo">Пара слов о проекте: что делает наше устройство на Arduino и для кого оно.</p>
       </div>
 
       <div class="project-flow">
         <article class="card step-card">
           <span class="num">1</span>
           <h4>Проблема</h4>
-          <p class="todo">Какую проблему археологов мы нашли и почему она важна.</p>
+          <p class="todo">Какую проблему мы нашли и почему она важна.</p>
         </article>
         <article class="card step-card">
           <span class="num">2</span>
           <h4>Исследование</h4>
-          <p>Мы провели онлайн-встречу с археологом, чтобы узнать, как устроена его работа, и посетили музеи во время сборов.</p>
+          <p class="todo">С кем консультировались (эксперты, специалисты) и что узнали.</p>
         </article>
         <article class="card step-card">
           <span class="num">3</span>
@@ -517,6 +506,6 @@ async def turn50(rotation):
     <p class="small">FIRST® и FIRST® LEGO® League — товарные знаки FIRST и LEGO Group.</p>
   </footer>
 
-  <script src="script.js?v=202612101245"></script>
+  <script src="script.js?v=202612101251"></script>
 </body>
 </html>

@@ -345,3 +345,12 @@ img.photo.wide { max-height: 520px; object-fit: contain; background: var(--surfa
 .deck-btn:disabled { opacity: .35; cursor: default; }
 .deck-count { text-align: center; font-weight: 700; margin-top: .6rem; }
 @media (max-width: 640px) { .deck-btn { width: 38px; height: 38px; font-size: 1.5rem; } .deck-btn.prev { left: 4px; } .deck-btn.next { right: 4px; } }
+
+/* Current season badge on the hero */
+.season-badge { display: inline-flex; align-items: center; gap: .8rem; margin: 1.2rem 0 .4rem; padding: .55rem 1.2rem .55rem .9rem; background: #fff; color: var(--red); border-radius: 999px; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+.season-badge span { font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.season-badge b { font-size: clamp(1.4rem, 4vw, 2rem); letter-spacing: .08em; }
+.project-now { margin: 1rem 0 1.5rem; }
+.hero .season-badge { display: flex; width: fit-content; align-self: flex-start; }
+.hero .season-badge b { color: var(--red); }
+.hero .season-badge span { color: #5b5b5b; }
