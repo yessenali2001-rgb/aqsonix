@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>AqSonix — пит-аймаққа арналған постер (A3)</title>
+<link rel="stylesheet" href="../portfolio/fonts/fonts.css">
+<script src="lib/d3.min.js"></script>
+<script src="lib/topojson-client.min.js"></script>
+<style>
+  @page { size: 297mm 420mm; margin: 0; }
+  :root { --red: #d7141f; --red-dark: #a50e17; --pink: #fff3f3; --line: #f0d4d6; --text: #1a1a1a; --muted: #555a63; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body { font-family: "Manrope", sans-serif; color: var(--text); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .poster { width: 297mm; height: 420mm; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+
+  header { background: var(--red); color: #fff; padding: 12mm 16mm 20mm; position: relative; display: flex; align-items: center; gap: 9mm; }
+  header::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: -1px; height: 12mm; background: #fff;
+    clip-path: polygon(0 0, 50% 100%, 100% 0, 100% 100%, 0 100%); }
+  header .logo { width: 46mm; height: 46mm; border-radius: 50%; background: #fff; border: 2mm solid #fff; box-shadow: 0 2mm 6mm rgba(0,0,0,.25); flex-shrink: 0; }
+  header h1 { font-family: "Playfair Display", Georgia, serif; font-weight: 800; font-size: 60pt; line-height: .95; letter-spacing: .02em; }
+  header .sub { font-family: "Playfair Display", Georgia, serif; font-size: 18pt; letter-spacing: .5em; margin-top: 2mm; }
+  header .tag { display: inline-block; margin-top: 5mm; background: #fff; color: var(--red); font-weight: 800; font-size: 12pt; letter-spacing: .1em; text-transform: uppercase; padding: 1.6mm 4mm; }
+
+  main { flex: 1; padding: 6mm 16mm 0; display: flex; flex-direction: column; }
+  h2 { font-size: 40pt; font-weight: 800; text-transform: uppercase; line-height: 1; }
+  h2 em { font-style: normal; color: var(--red); }
+  h2::after { content: ""; display: block; width: 34mm; height: 2.6mm; margin-top: 4mm; background: var(--red); clip-path: polygon(0 0, 100% 0, 93% 100%, 0 100%); }
+  .lead { font-size: 15pt; color: var(--muted); margin-top: 4mm; font-weight: 600; }
+
+  .mapcard { margin-top: 6mm; border: .6mm solid var(--line); border-top: 2.5mm solid var(--red); border-radius: 5mm; position: relative; overflow: hidden; background: #fbfbfb; }
+  #map { display: block; width: 100%; height: 84mm; }
+  .maptitle { position: absolute; left: 6mm; top: 5mm; background: var(--red); color: #fff; font-weight: 800; font-size: 13pt; padding: 1.5mm 4mm; border-radius: 1.5mm; }
+
+  .flags { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3mm; margin-top: 4mm; }
+  .flag { text-align: center; }
+  .flag img { width: 100%; height: 16mm; object-fit: cover; border-radius: 1.5mm; box-shadow: 0 0 0 .3mm rgba(0,0,0,.15); display: block; }
+  .flag span { display: block; font-weight: 800; font-size: 11pt; margin-top: 1.5mm; }
+
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; margin-top: 4mm; }
+  .fact { display: flex; gap: 4mm; align-items: flex-start; background: var(--red); color: #fff; border-radius: 4mm; padding: 3.5mm 5mm; border-bottom: 2mm solid var(--red-dark); }
+  .fact .ic { font-size: 26pt; line-height: 1; }
+  .fact b { display: block; font-size: 15pt; line-height: 1.2; }
+  .fact small { display: block; font-size: 10.5pt; margin-top: 1mm; opacity: .95; }
+  .tags { margin-top: 1.5mm; }
+  .tags i { font-style: normal; display: inline-block; background: #fff; color: var(--red); font-size: 8pt; font-weight: 800; text-transform: uppercase; padding: .4mm 1.6mm; border-radius: .8mm; margin: 1mm 1mm 0 0; }
+
+  .qrs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin-top: 5mm; margin-bottom: 6mm; }
+  .qr { display: flex; align-items: center; gap: 4mm; border: .6mm solid var(--line); border-left: 2.5mm solid var(--red); border-radius: 4mm; padding: 3.5mm; }
+  .qr img { width: 27mm; height: 27mm; flex-shrink: 0; }
+  .qr b { display: block; font-size: 14pt; line-height: 1.15; }
+  .qr small { display: block; font-size: 9.5pt; color: var(--muted); margin-top: 1mm; }
+
+  footer { margin-top: auto; background: var(--red); color: #fff; padding: 6mm 16mm; display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 13pt; }
+  footer span:last-child { font-size: 10pt; font-weight: 600; opacity: .9; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <header>
+    <img class="logo" src="../images/logo.jpg" alt="AqSonix">
+    <div>
+      <h1>AQSONIX</h1>
+      <div class="sub">ROBOTICS</div>
+      <div class="tag">FIRST LEGO League Challenge · BIOGLOW · Aqtobe BIL</div>
+    </div>
+  </header>
+
+  <main>
+    <h2>Core Values <em>іс жүзінде</em></h2>
+    <p class="lead">Біз әлемнің түкпір-түкпіріндегі командалардан үйренеміз және білгенімізбен бөлісеміз.</p>
+
+    <div class="mapcard">
+      <div class="maptitle">Discovery: 6 елдің және Қазақстанның командалары</div>
+      <svg id="map"></svg>
+    </div>
+
+    <div class="flags">
+      <div class="flag"><img src="flags/mx.svg" alt=""><span>Мексика</span></div>
+      <div class="flag"><img src="flags/es.svg" alt=""><span>Испания</span></div>
+      <div class="flag"><img src="flags/br.svg" alt=""><span>Бразилия</span></div>
+      <div class="flag"><img src="flags/tr.svg" alt=""><span>Түркия</span></div>
+      <div class="flag"><img src="flags/jp.svg" alt=""><span>Жапония</span></div>
+      <div class="flag"><img src="flags/it.svg" alt=""><span>Италия</span></div>
+      <div class="flag"><img src="flags/kz.svg" alt=""><span>Қазақстан</span></div>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><span class="ic">🌐</span><div><b>6 елдің және Қазақстанның командаларымен кездесулер</b><small>Мексика, Испания, Бразилия, Түркия, Жапония, Италия және Қазақстан командаларымен робот пен жоба туралы идеялармен бөлістік.</small><div class="tags"><i>Discovery</i><i>Inclusion</i></div></div></div>
+      <div class="fact"><span class="ic">🏆</span><div><b>Италиядағы Fibonacci</b><small>Халықаралық роботтар олимпиадасында Қазақстанның атынан шықтық.</small><div class="tags"><i>Teamwork</i><i>Fun</i></div></div></div>
+      <div class="fact"><span class="ic">🏫</span><div><b>Мектептерге арналған жарыс</b><small>Оқушыларға робототехникадан жарысты өзіміз ұйымдастырдық.</small><div class="tags"><i>Impact</i><i>Inclusion</i></div></div></div>
+      <div class="fact"><span class="ic">🎓</span><div><b>10 мектептің оқушыларына айттық</b><small>Робототехниканың пайдасын түсіндіріп, роботтарымызды көрсеттік.</small><div class="tags"><i>Impact</i><i>Inclusion</i></div></div></div>
+      <div class="fact"><span class="ic">🏛️</span><div><b>Мұражайдың ашылуы</b><small>Мұражайдың ашылу салтанатына барып, команда үшін жаңа нәрсе білдік.</small><div class="tags"><i>Discovery</i><i>Fun</i></div></div></div>
+      <div class="fact"><span class="ic">📰</span><div><b>Сұхбат және газет</b><small>Бірнеше рет сұхбат бердік, газетте біз туралы жазды.</small><div class="tags"><i>Impact</i><i>Teamwork</i></div></div></div>
+    </div>
+
+    <div class="qrs">
+      <div class="qr"><img src="qr-site.svg" alt=""><div><b>Біздің сайт</b><small>Қазақша · Русский · English</small></div></div>
+      <div class="qr"><img src="qr-portfolio.svg" alt=""><div><b>A5 портфолио</b><small>Команда, робот, код, жоба</small></div></div>
+      <div class="qr"><img src="qr-instagram.svg" alt=""><div><b>Instagram</b><small>@aqsonix_fll</small></div></div>
+    </div>
+  </main>
+
+  <footer><span>AqSonix Robotics · Aqtobe BIL · Ақтөбе, Қазақстан</span><span>FIRST® және FIRST® LEGO® League — FIRST және LEGO Group сауда белгілері</span></footer>
+</div>
+
+<script>
+  // World map: Kazakhstan highlighted, arcs from Aktobe to the 7 countries we met with.
+  const home = { name: "Ақтөбе", lon: 57.17, lat: 50.28 };
+  const dest = [
+    { name: "Жапония", lon: 139.69, lat: 35.68, id: "392", dx: 0, dy: -14 },
+    { name: "Мексика", lon: -99.13, lat: 19.43, id: "484", dx: 0, dy: 32 },
+    { name: "Түркия", lon: 32.86, lat: 39.93, id: "792", dx: 26, dy: 32 },
+    { name: "Италия", lon: 12.5, lat: 41.9, id: "380", dx: -14, dy: 34 },
+    { name: "Испания", lon: -3.7, lat: 40.42, id: "724", dx: -48, dy: 6 },
+    { name: "Бразилия", lon: -47.88, lat: -15.79, id: "076", dx: 0, dy: 34 },
+  ];
+  (async () => {
+    const svg = d3.select("#map");
+    const { width, height } = svg.node().getBoundingClientRect();
+    svg.attr("viewBox", `0 0 ${width} ${height}`);
+    const world = await (await fetch("lib/countries-110m.json")).json();
+    const countries = topojson.feature(world, world.objects.countries);
+    countries.features = countries.features.filter(f => f.id !== "010"); // no Antarctica
+    const proj = d3.geoNaturalEarth1().fitExtent([[10, 40], [width - 10, height - 6]], countries);
+    const path = d3.geoPath(proj);
+    const ids = new Set(dest.map(d => d.id));
+    svg.append("g").selectAll("path").data(countries.features).join("path")
+      .attr("d", path)
+      .attr("fill", d => d.id === "398" ? "#d7141f" : ids.has(d.id) ? "#f5a3a8" : "#e6e6e6")
+      .attr("stroke", "#fff").attr("stroke-width", 0.6);
+    const [hx, hy] = proj([home.lon, home.lat]);
+    const g = svg.append("g");
+    for (const d of dest) {
+      const [x, y] = proj([d.lon, d.lat]);
+      const mx = (hx + x) / 2, my = Math.min(hy, y) - Math.abs(x - hx) * 0.22 - 18;
+      g.append("path").attr("d", `M${hx},${hy} Q${mx},${my} ${x},${y}`)
+        .attr("fill", "none").attr("stroke", "#a50e17").attr("stroke-width", 2.4).attr("stroke-dasharray", "7 5").attr("stroke-linecap", "round");
+      g.append("circle").attr("cx", x).attr("cy", y).attr("r", 6).attr("fill", "#fff").attr("stroke", "#d7141f").attr("stroke-width", 3);
+      g.append("text").attr("x", x + d.dx).attr("y", y + d.dy).attr("text-anchor", "middle")
+        .attr("font-family", "Manrope").attr("font-weight", 800).attr("font-size", 17).attr("fill", "#1a1a1a")
+        .attr("paint-order", "stroke").attr("stroke", "#fff").attr("stroke-width", 4).text(d.name);
+    }
+    g.append("circle").attr("cx", hx).attr("cy", hy).attr("r", 11).attr("fill", "#d7141f").attr("stroke", "#fff").attr("stroke-width", 4);
+    g.append("text").attr("x", hx).attr("y", hy - 20).attr("text-anchor", "middle")
+      .attr("font-family", "Manrope").attr("font-weight", 800).attr("font-size", 22).attr("fill", "#a50e17")
+      .attr("paint-order", "stroke").attr("stroke", "#fff").attr("stroke-width", 5).text("Ақтөбе");
+    document.body.dataset.ready = "1";
+  })();
+</script>
+</body>
+</html>
