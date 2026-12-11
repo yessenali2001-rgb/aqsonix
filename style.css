@@ -350,7 +350,7 @@ img.photo.wide { max-height: 520px; object-fit: contain; background: var(--surfa
 .season-badge { display: inline-flex; align-items: center; gap: .8rem; margin: 1.2rem 0 .4rem; padding: .55rem 1.2rem .55rem .9rem; background: #fff; color: var(--red); border-radius: 999px; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
 .season-badge span { font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .season-badge b { font-size: clamp(1.4rem, 4vw, 2rem); letter-spacing: .08em; }
-.project-now { margin: 1rem 0 1.5rem; }
+.project-now { margin-top: 1rem; margin-bottom: 1.5rem; }
 .hero .season-badge { display: flex; width: fit-content; align-self: flex-start; }
 .hero .season-badge b { color: var(--red); }
 .hero .season-badge span { color: #5b5b5b; }
