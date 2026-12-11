@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>AqSonix — Robot Design (A3)</title>
+<link rel="stylesheet" href="../portfolio/fonts/fonts.css">
+<link rel="stylesheet" href="a3.css">
+<style>p, li { font-size: 11.5pt; } .card { padding: 4mm 5.5mm; } .mat { object-fit: contain; background: #f6f6f6; }</style>
+</head>
+<body>
+<div class="poster">
+  <header>
+    <img class="logo" src="../images/logo.jpg" alt="AqSonix">
+    <div>
+      <div class="kicker">Роботтың дизайны · AqSonix</div>
+      <h1>Robot Design</h1>
+      <div class="tag">FIRST LEGO League Challenge · BIOGLOW 2026/27</div>
+    </div>
+  </header>
+  <main style="gap:4.5mm">
+    <p class="lead">Робот <b>LEGO SPIKE Prime</b>-да құрастырылған. Мақсатымыз — тапсырмаларды орындаудағы <b>жылдамдық, дәлдік және сенімділік</b>.</p>
+
+    <div class="row" style="grid-template-columns: 1fr 1.25fr">
+      <div class="card">
+        <h3>Негізгі робот</h3>
+        <div class="row" style="grid-template-columns: .8fr 1fr; align-items:center">
+          <img class="photo" src="img/robot-main.jpg" alt="" style="height:48mm;object-fit:contain">
+          <img class="photo" src="img/robot-side.jpg" alt="" style="height:38mm;object-fit:contain">
+        </div>
+      </div>
+      <div class="card red">
+        <h3>Механикалық дизайн — құрылым</h3>
+        <p style="font-weight:800;font-size:13pt">Шаршы дизайн</p>
+        <ul>
+          <li><b>Көлемі</b> ықшам — алаңда еркін қозғалады.</li>
+          <li><b>Тұрақты база</b> — жүріс кезінде бағыттан таймайды.</li>
+          <li><b>Қосымша құрылғылар</b> оңай орнатылады.</li>
+        </ul>
+        <h3 style="margin-top:3mm">Мақсаттар</h3>
+        <p>Ойын ұпайларын арттыру үшін қозғалыс пен тіркемелерді оңтайландыру.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Миссия стратегиясы</h3>
+      <div class="row c4 steps">
+        <div class="step"><p>Басымдықтарды белгілеп, тапсырмаларды қиындық деңгейіне қарай бөлдік.</p></div>
+        <div class="step"><p>Басқаларға тәуелді тапсырмаларды анықтап, оларды шешу жолдарын таптық.</p></div>
+        <div class="step"><p>Тапсырмаларды кезең-кезеңімен орындай бастадық.</p></div>
+        <div class="step"><p>Тапсырмалар үшін тіркемелер (насадкалар) жасадық.</p></div>
+      </div>
+    </div>
+
+    <div class="row c2">
+      <div class="card">
+        <h3>Тіркемелер мен механизмдер</h3>
+        <p><span class="big" style="color:var(--red)">6</span> <b>ойынға арналған 6 тіркеме</b></p>
+        <ul>
+          <li><b>Пассивті тіркемелер</b> — қосымша қозғалтқыш қажет емес.</li>
+          <li>Жеңілірек және жылдамырақ.</li>
+          <li>Неғұрлым сенімді.</li>
+        </ul>
+        <img class="photo" src="img/rd-attach.jpg" alt="" style="height:32mm;margin-top:3mm;object-fit:cover">
+        <figcaption style="font-size:9.5pt;font-weight:700;color:var(--muted);margin-top:1.5mm">Тіркемелерді жылдам ауыстыру</figcaption>
+      </div>
+      <div class="card">
+        <h3>BIOGLOW ойын алаңы</h3>
+        <img class="photo mat" src="../images/bioglow-mat.jpg" alt="" style="height:58mm">
+        <figcaption style="font-size:9.5pt;font-weight:700;color:var(--muted);margin-top:1.5mm">Жүрістер бойынша миссиялар — 01–12</figcaption>
+      </div>
+    </div>
+
+    <div class="row" style="grid-template-columns: 1.55fr 1fr">
+      <div class="card">
+        <h3>Код: гироскоппен бұрылу</h3>
+<pre>async def turn(rotation):
+    motion_sensor.reset_yaw(0)
+    await runloop.until(motion_sensor.stable)
+    if rotation &gt; 0:
+        while motion_sensor.tilt_angles()[0] &lt; rotation * 10:
+            motor_pair.move_tank(motor_pair.PAIR_1, -200, 200)
+        motor_pair.stop(motor_pair.PAIR_1)</pre>
+      </div>
+      <div class="card red">
+        <h3>Кодтар мен құндылықтар</h3>
+        <ul>
+          <li>Python (LEGO SPIKE)</li>
+          <li>Гироскоп — дәл бұрылыстар</li>
+          <li>Функциялар: <b>deg()</b>, <b>turn()</b>, <b>turn50()</b></li>
+        </ul>
+        <div class="qrline" style="margin-top:3mm;background:#fff;border-radius:3mm;padding:2mm;color:var(--text)">
+          <img src="qr-site.svg" alt="" style="width:20mm;height:20mm">
+          <div><b style="font-size:11pt">Біздің сайт</b><small>Слайдтар мен толық код</small></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer><span>AqSonix Robotics · Aqtobe BIL · Ақтөбе, Қазақстан</span><span>FIRST® және FIRST® LEGO® League — FIRST және LEGO Group сауда белгілері</span></footer>
+</div>
+<script>document.fonts.ready.then(()=>document.body.dataset.ready="1")</script>
+</body>
+</html>
