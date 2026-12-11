@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Playfair+Display:wght@700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=202612101251">
+  <link rel="stylesheet" href="style.css?v=202612110519">
 </head>
 <body>
   <!--
@@ -462,16 +462,16 @@ async def turn50(rotation):
     <!-- ===================== INNOVATION PROJECT ===================== -->
     <section id="project" class="section">
       <h2>Инновациялық жоба</h2>
-      <p class="section-lead">2026/27 маусымының тақырыбы — <b>BIOGLOW</b>. Бұл маусымда <b>Arduino</b> негізінде прототип жасап жатырмыз. <span class="todo">Жобамыздың атауы.</span></p>
+      <p class="section-lead">2026/27 маусымының тақырыбы — <b>BIOGLOW</b>. Біздің жоба — <b>FloraCare</b>.</p>
       <div class="card project-now">
-        <p class="todo">Жоба туралы бірнеше сөз: Arduino құрылғымыз не істейді және кімге арналған.</p>
+        <p><b>FloraCare</b> — өсімдіктердің күйін бақылап, қажет кезде көмек көрсететін ақылды био-құрылғы. Ол топырақтың ылғалдылығы мен температурасын тексереді және ылғал азайғанда өсімдікті автоматты түрде суарады. Бөлме гүлдеріне, жас көшеттерге және дәрілік шөптерге арналған.</p>
       </div>
 
       <div class="project-flow">
         <article class="card step-card">
           <span class="num">1</span>
           <h4>Мәселе</h4>
-          <p class="todo">Қандай мәселені таптық және ол неліктен маңызды.</p>
+          <p>Адамдарда өсімдікке күтім жасауға уақыт пен назар жетіспейді, ал су ысырап болады. Өсімдіктер артық не жеткіліксіз суарылып, солып қалады.</p>
         </article>
         <article class="card step-card">
           <span class="num">2</span>
@@ -481,12 +481,12 @@ async def turn50(rotation):
         <article class="card step-card">
           <span class="num">3</span>
           <h4>Шешім</h4>
-          <p class="todo">Не ойлап таптық және бұл шешімнің жаңалығы неде.</p>
+          <p>Арнайы ылғалдылық сенсоры топырақтың жағдайын тексереді. Ылғал төмендегенде құрылғы қажетті мөлшерде ғана су береді: өсімдік сақталады, су үнемделеді.</p>
         </article>
         <article class="card step-card">
           <span class="num">4</span>
           <h4>Прототип және сынақтар</h4>
-          <p class="todo">Идеяны қалай тексердік және нені жақсарттық.</p>
+          <p>Жасанды интеллект көмегімен құрылғының алғашқы сызбасы мен сыртқы дизайнын жасадық, кейін бөлшектерді біріктіріп алғашқы нұсқасын құрастырдық. <span class="todo">Сынақ нәтижелері және нені жақсарттық.</span></p>
         </article>
         <article class="card step-card">
           <span class="num">5</span>
@@ -494,6 +494,24 @@ async def turn50(rotation):
           <p>Жобамыз туралы Instagram-да және басқа елдердің командаларымен кездесулерде айтамыз<span class="todo">, сондай-ақ…</span></p>
         </article>
       </div>
+
+      <h3 id="innovation-deck">FloraCare жобасының презентациясы</h3>
+      <p>Жобаны төрешілерге қорғайтын слайдтар. Көрсеткілермен немесе саусақпен парақтаңыз.</p>
+      <div class="deck" data-total="8">
+        <button class="deck-btn prev" type="button" aria-label="Алдыңғы слайд">‹</button>
+        <div class="deck-track" tabindex="0">
+          <figure class="slide"><img src="images/innovation/slide-01.jpg" alt="Слайд 1 / 8" loading="lazy"></figure>
+          <figure class="slide"><img src="images/innovation/slide-02.jpg" alt="Слайд 2 / 8" loading="lazy"></figure>
+          <figure class="slide"><img src="images/innovation/slide-03.jpg" alt="Слайд 3 / 8" loading="lazy"></figure>
+          <figure class="slide"><img src="images/innovation/slide-04.jpg" alt="Слайд 4 / 8" loading="lazy"></figure>
+          <figure class="slide"><img src="images/innovation/slide-05.jpg" alt="Слайд 5 / 8" loading="lazy"></figure>
+          <figure class="slide"><img src="images/innovation/slide-06.jpg" alt="Слайд 6 / 8" loading="lazy"></figure>
+          <figure class="slide"><img src="images/innovation/slide-07.jpg" alt="Слайд 7 / 8" loading="lazy"></figure>
+          <figure class="slide"><img src="images/innovation/slide-08.jpg" alt="Слайд 8 / 8" loading="lazy"></figure>
+        </div>
+        <button class="deck-btn next" type="button" aria-label="Келесі слайд">›</button>
+      </div>
+      <p class="deck-count"><span class="deck-now">1</span> / 8 · <a href="https://www.canva.com/d/bNrw6JACk07cbSu" target="_blank" rel="noopener">Canva-да ашу</a></p>
     </section>
   </main>
 
@@ -504,6 +522,6 @@ async def turn50(rotation):
     <p class="small">FIRST® және FIRST® LEGO® League — FIRST пен LEGO Group-тың тауар белгілері.</p>
   </footer>
 
-  <script src="script.js?v=202612101251"></script>
+  <script src="script.js?v=202612110519"></script>
 </body>
 </html>
